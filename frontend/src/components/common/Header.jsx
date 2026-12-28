@@ -117,24 +117,21 @@ function Header() {
 
                     <Link
                         to="/wishlist"
-                        aria-label={`Wishlist, ${wishlistCount} products`}
-                        className="relative hidden text-brand-burgundy sm:inline-flex"
+                        aria-label={`Wishlist, ${wishlistCount} items`}
+                        className="relative inline-flex shrink-0 items-center
+    justify-center text-brand-burgundy"
                     >
-
-                        <Heart size={23} />
+                        <Heart size={22} />
 
                         {wishlistCount > 0 && (
-                            <span
-                                aria-hidden="true"
-                                className="absolute -right-2 -top-2
-                                flex h-5 min-w-5 items-center justify-center
-                                rounded-full bg-brand-burgundy px-1
-                                text-[10px] text-white"
+                            <span className="absolute -right-2 -top-2 flex
+      h-5 min-w-5 items-center justify-center
+      rounded-full bg-brand-burgundy px-1
+      text-[10px] text-white"
                             >
                                 {wishlistCount}
                             </span>
                         )}
-
                     </Link>
 
                     <Link
