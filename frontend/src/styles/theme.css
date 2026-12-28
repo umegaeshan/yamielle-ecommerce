@@ -1,0 +1,33 @@
+@theme {
+  /* ========================
+     YAMIELLE Brand Colors
+  ======================== */
+
+  --color-brand-ivory: #FFF8F5;
+  --color-brand-blush: #F6D1D3;
+  --color-brand-rose: #C64C70;
+  --color-brand-burgundy: #811B36;
+  --color-brand-burgundy-dark: #5A1029;
+  --color-brand-gold: #C28B47;
+  --color-brand-ink: #352129;
+  --color-brand-muted: #694954;
+  --color-brand-lavender: #B98CBF;
+  --color-brand-green: #768347;
+  --color-brand-white: #FFFFFF;
+
+  /* Typography */
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Arial, Helvetica, sans-serif;
+
+  /* Border Radius */
+  --radius-card: 1rem;
+  --radius-button: 9999px;
+
+  /* Spacing */
+  --spacing-page: 1.5rem;
+  --spacing-section: 5rem;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 24px rgb(129 27 54 / 8%);
+  --shadow-luxury: 0 12px 40px rgb(129 27 54 / 14%);
+}
