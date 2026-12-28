@@ -14,11 +14,22 @@ function Shop() {
         category => category.slug === selectedSlug
     )
 
-    const filteredProducts = selectedCategory
-    ? products.filter(
-        product => product.category === selectedCategory.slug
-    )
-    : products
+    const searchQuery = (
+  searchParams.get('q') || ''
+).trim().toLowerCase()
+
+const filteredProducts = products.filter(product => {
+
+  const matchesCategory =
+    !selectedCategory ||
+    product.category === selectedCategory.slug
+
+  const matchesSearch =
+    product.name.toLowerCase().includes(searchQuery) ||
+    product.description.toLowerCase().includes(searchQuery)
+
+  return matchesCategory && matchesSearch
+})
 
     return (
         <main className="min-h-[65vh] bg-brand-ivory px-6 py-16">

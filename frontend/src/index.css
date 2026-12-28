@@ -22,3 +22,41 @@
     color: var(--color-brand-burgundy);
   }
 }
+
+.mobile-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(88vw, 380px);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  border: none;
+  overflow-y: auto;
+  background: white;
+  color: var(--color-brand-ink);
+}
+
+.mobile-drawer::backdrop {
+  background: rgb(53 33 41 / 45%);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes drawer-enter {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-drawer[open] {
+    animation: drawer-enter 0.35s ease-out;
+  }
+}
