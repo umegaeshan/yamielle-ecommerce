@@ -1,97 +1,182 @@
-import { Link, useSearchParams } from 'react-router'
-import { productCategories } from '../constants/productCategories'
+import { useSearchParams } from 'react-router'
+
 import ProductCard from '../features/products/components/ProductCard'
+import ShopFilters from '../features/products/components/ShopFilters'
+
 import { products } from '../features/products/data/products'
-
-
+import { filterProducts } from '../features/products/utils/filterProducts'
 
 function Shop() {
-    const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
 
-    const selectedSlug = searchParams.get('category')
+  // Read current filters from URL
+  const filters = {
+    category: searchParams.get('category') || '',
+    query: searchParams.get('q') || '',
+    priceRange: searchParams.get('price') || '',
+    stockOnly: searchParams.get('stock') === 'in',
+    sort: searchParams.get('sort') || 'featured',
+  }
 
-    const selectedCategory = productCategories.find(
-        category => category.slug === selectedSlug
-    )
+  // Apply filters
+  const filteredProducts = filterProducts(
+    products,
+    filters
+  )
 
-    const searchQuery = (
-  searchParams.get('q') || ''
-).trim().toLowerCase()
+  // Update a single filter
+  function updateFilter(key, value) {
+    const nextParams = new URLSearchParams(searchParams)
 
-const filteredProducts = products.filter(product => {
+    if (value) {
+      nextParams.set(key, value)
+    } else {
+      nextParams.delete(key)
+    }
 
-  const matchesCategory =
-    !selectedCategory ||
-    product.category === selectedCategory.slug
+    setSearchParams(nextParams)
+  }
 
-  const matchesSearch =
-    product.name.toLowerCase().includes(searchQuery) ||
-    product.description.toLowerCase().includes(searchQuery)
+  // Clear filters and search
+  function resetFilters() {
+    setSearchParams({})
+  }
 
-  return matchesCategory && matchesSearch
-})
+  return (
+    <main className="min-h-screen bg-brand-ivory">
 
-    return (
-        <main className="min-h-[65vh] bg-brand-ivory px-6 py-16">
+      {/* Page Heading */}
+      <section className="bg-brand-blush/30
+        px-6 py-16 text-center">
 
-            <div className="mx-auto max-w-7xl">
+        <h1 className="font-display text-5xl
+          text-brand-burgundy sm:text-6xl">
 
-                <h1 className="text-center font-display
-          text-5xl text-brand-burgundy">
+          Our Collection
 
-                    {selectedCategory?.name || 'Our Collection'}
+        </h1>
 
-                </h1>
+        <p className="mt-4 text-brand-muted">
+          Discover handcrafted creations made with love.
+        </p>
 
-                <div className="mt-10 flex flex-wrap
-          justify-center gap-3">
+      </section>
 
-                    <Link
-                        to="/shop"
-                        className={`rounded-button px-5 py-3 text-sm ${!selectedCategory
-                                ? 'bg-brand-burgundy text-white'
-                                : 'bg-brand-blush text-brand-burgundy'
-                            }`}
-                    >
-                        All Products
-                    </Link>
+      <div className="mx-auto grid max-w-7xl gap-8
+        px-6 py-12 lg:grid-cols-[260px_1fr]">
 
-                    {productCategories.map(category => (
-                        <Link
-                            key={category.id}
-                            to={`/shop?category=${category.slug}`}
-                            className={`rounded-button px-5 py-3 text-sm ${selectedCategory?.id === category.id
-                                    ? 'bg-brand-burgundy text-white'
-                                    : 'bg-brand-blush text-brand-burgundy'
-                                }`}
-                        >
-                            {category.name}
-                        </Link>
-                    ))}
+        {/* Filters */}
+        <div className="self-start lg:sticky lg:top-24">
 
-                </div>
+          <ShopFilters
+            filters={filters}
+            onFilterChange={updateFilter}
+            onReset={resetFilters}
+          />
 
-                <div className="mt-12 grid grid-cols-1 gap-8
-  sm:grid-cols-2 lg:grid-cols-3">
+        </div>
 
-                    {filteredProducts.map(product => (
-                        <ProductCard
-                            key={product.id}
-                            product={product}
-                        />
-                    ))}
+        {/* Product Results */}
+        <section className="min-w-0">
 
-                </div>
+          <div className="mb-6 flex flex-wrap
+            items-center justify-between gap-4">
 
-                {filteredProducts.length === 0 && (
-                    <p className="mt-16 text-center text-brand-muted">
-                        No products found in this collection.
-                    </p>
-                )}
+            <p className="text-sm text-brand-muted">
+              {filteredProducts.length} products found
+            </p>
+
+            {/* Sorting */}
+            <label className="flex items-center gap-3 text-sm">
+
+              Sort by:
+
+              <select
+                value={filters.sort}
+                onChange={event =>
+                  updateFilter('sort', event.target.value)
+                }
+                className="rounded-lg border border-brand-blush
+                  bg-white p-3 text-brand-ink"
+              >
+                <option value="featured">
+                  Featured
+                </option>
+
+                <option value="price-asc">
+                  Price: Low to High
+                </option>
+
+                <option value="price-desc">
+                  Price: High to Low
+                </option>
+
+                <option value="name-asc">
+                  Name: A to Z
+                </option>
+
+              </select>
+
+            </label>
+
+          </div>
+
+          {filters.query && (
+            <p className="mb-6 text-brand-muted">
+              Search results for "{filters.query}"
+            </p>
+          )}
+
+          {/* Product Grid */}
+          {filteredProducts.length > 0 ? (
+
+            <div className="grid grid-cols-1 gap-6
+              sm:grid-cols-2 xl:grid-cols-3">
+
+              {filteredProducts.map(product => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                />
+              ))}
 
             </div>
-        </main>
-    )
+
+          ) : (
+
+            <div className="rounded-card bg-white
+              p-12 text-center">
+
+              <h2 className="font-display text-3xl
+                text-brand-burgundy">
+
+                No Products Found
+
+              </h2>
+
+              <p className="mt-4 text-brand-muted">
+                Try changing your search or filters.
+              </p>
+
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="mt-6 cursor-pointer rounded-button
+                  bg-brand-burgundy px-6 py-3 text-white"
+              >
+                Clear Filters
+              </button>
+
+            </div>
+
+          )}
+
+        </section>
+
+      </div>
+
+    </main>
+  )
 }
 
 export default Shop

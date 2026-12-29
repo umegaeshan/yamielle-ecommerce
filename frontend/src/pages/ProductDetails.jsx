@@ -1,104 +1,175 @@
 import { useParams, Link } from 'react-router'
+
 import { products } from '../features/products/data/products'
 import { formatPrice } from '../utils/formatPrice'
 
-import { useCart } from '../features/cart/context/CartContext'
-import Button from '../components/ui/Button'
+import ProductGallery from '../features/products/components/ProductGallery'
+import ProductPurchasePanel from '../features/products/components/ProductPurchasePanel'
 
 function ProductDetails() {
     const { slug } = useParams()
-    const { cartItems, addToCart } = useCart()
 
+    // Find selected product
     const product = products.find(
         item => item.slug === slug
     )
 
+    // Product Not Found
     if (!product) {
         return (
-            <main className="p-16 text-center">
-                <h1 className="text-3xl">Product not found</h1>
+            <main className="flex min-h-[65vh] flex-col
+                items-center justify-center
+                bg-brand-ivory px-6 text-center">
 
+                <h1 className="font-display text-4xl
+                    text-brand-burgundy">
+                    Product Not Found
+                </h1>
 
+                <p className="mt-4 text-brand-muted">
+                    The product you are looking for is unavailable.
+                </p>
 
-                <Link to="/shop" className="text-brand-burgundy">
+                <Link
+                    to="/shop"
+                    className="mt-8 rounded-button
+                        bg-brand-burgundy px-6 py-3
+                        text-brand-white
+                        hover:bg-brand-burgundy-dark"
+                >
                     Back to Shop
                 </Link>
+
             </main>
         )
     }
 
-    const quantityInCart = cartItems.find(
-        item => item.product.id === product.id
-    )?.quantity || 0
-
-    const stockLimitReached =
-        quantityInCart >= product.stock
-
     return (
-        <main className="mx-auto grid max-w-7xl
-      gap-12 px-6 py-16 md:grid-cols-2">
+        <main className="min-h-screen bg-brand-ivory">
 
-            {product.image ? (
-                <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full rounded-card bg-brand-blush/30"
-                />
-            ) : (
-                <div className="flex aspect-square
-          items-center justify-center rounded-card
-          bg-brand-blush/30 text-brand-muted">
-                    Product image coming soon
-                </div>
-            )}
+            <div className="mx-auto max-w-7xl px-6 py-12">
 
-            <div>
+                {/* Breadcrumb Navigation */}
+                <nav
+                    aria-label="Breadcrumb"
+                    className="mb-10 flex flex-wrap items-center
+                        gap-2 text-sm text-brand-muted"
+                >
 
-                <h1 className="font-display text-5xl
-          text-brand-burgundy">
-                    {product.name}
-                </h1>
-
-                <p className="mt-5 text-2xl">
-                    {formatPrice(product.price)}
-                </p>
-
-                <p className="mt-6 text-brand-muted">
-                    {product.description}
-                </p>
-
-                <p className="mt-4 font-medium">
-                    {product.stock > 0 ? 'In Stock' : 'Out of Stock'}
-                </p>
-
-                <div className="mt-8">
-
-                    <Button
-                        disabled={stockLimitReached}
-                        onClick={() => addToCart(product.id)}
+                    <Link
+                        to="/"
+                        className="hover:text-brand-burgundy"
                     >
-                        {product.stock === 0
-                            ? 'Out of Stock'
-                            : stockLimitReached
-                                ? 'Stock Limit Reached'
-                                : 'Add to Cart'}
-                    </Button>
+                        Home
+                    </Link>
 
-                    {quantityInCart > 0 && (
-                        <p className="mt-4 text-brand-muted">
-                            {quantityInCart} item(s) in your cart
+                    <span aria-hidden="true">/</span>
+
+                    <Link
+                        to="/shop"
+                        className="hover:text-brand-burgundy"
+                    >
+                        Shop
+                    </Link>
+
+                    <span aria-hidden="true">/</span>
+
+                    <span
+                        aria-current="page"
+                        className="text-brand-burgundy"
+                    >
+                        {product.name}
+                    </span>
+
+                </nav>
+
+                {/* Product Details Layout */}
+                <div className="grid items-start gap-12
+                    md:grid-cols-2">
+
+                    {/* Product Image Gallery */}
+                    <ProductGallery
+                        key={product.id}
+                        product={product}
+                    />
+
+                    {/* Product Information */}
+                    <div className="min-w-0">
+
+                        <p className="mb-4 text-xs font-medium
+                            uppercase tracking-[0.25em]
+                            text-brand-muted">
+                            Handmade Collection
                         </p>
-                    )}
 
-                    {quantityInCart > 0 && (
-                        <Link
-                            to="/cart"
-                            className="mt-3 inline-block
-        text-brand-burgundy underline"
-                        >
-                            View Cart
-                        </Link>
-                    )}
+                        {/* Product Name */}
+                        <h1 className="font-display text-4xl
+                            leading-tight text-brand-burgundy
+                            lg:text-5xl">
+
+                            {product.name}
+
+                        </h1>
+
+                        {/* Product Price */}
+                        <p className="mt-5 text-2xl
+                            font-medium text-brand-ink">
+
+                            {formatPrice(product.price)}
+
+                        </p>
+
+                        {/* Stock Status */}
+                        <p className={`mt-5 inline-flex
+                            items-center gap-2 rounded-full
+                            px-3 py-1 text-sm font-medium ${
+                                product.stock > 0
+                                    ? 'bg-green-100 text-green-800'
+                                    : 'bg-brand-blush text-brand-burgundy'
+                            }`}>
+
+                            <span
+                                aria-hidden="true"
+                                className={`h-2 w-2 rounded-full ${
+                                    product.stock > 0
+                                        ? 'bg-green-600'
+                                        : 'bg-brand-burgundy'
+                                }`}
+                            />
+
+                            {product.stock > 0
+                                ? 'In Stock'
+                                : 'Out of Stock'}
+
+                        </p>
+
+                        {/* Product Description */}
+                        <div className="mt-8 border-t
+                            border-brand-blush pt-6">
+
+                            <h2 className="font-display text-2xl
+                                text-brand-burgundy">
+
+                                About This Product
+
+                            </h2>
+
+                            <p className="mt-4 leading-relaxed
+                                text-brand-muted">
+
+                                {product.description}
+
+                            </p>
+
+                        </div>
+
+                        {/* Quantity Selector & Add to Cart */}
+                        <ProductPurchasePanel
+                            key={product.id}
+                            product={product}
+                        />
+
+                    </div>
 
                 </div>
 

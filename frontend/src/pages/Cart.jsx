@@ -5,197 +5,225 @@ import { useCart } from '../features/cart/context/CartContext'
 import { formatPrice } from '../utils/formatPrice'
 
 function Cart() {
-  const {
-    cartItems,
-    cartCount,
-    subtotal,
-    removeFromCart,
-    updateQuantity,
-  } = useCart()
+    const {
+        cartItems,
+        cartCount,
+        subtotal,
+        removeFromCart,
+        updateQuantity,
+    } = useCart()
 
-  if (cartItems.length === 0) {
-    return (
-      <main className="flex min-h-[70vh] flex-col
+    if (cartItems.length === 0) {
+        return (
+            <main className="flex min-h-[70vh] flex-col
         items-center justify-center px-6 text-center">
 
-        <ShoppingBag
-          size={60}
-          strokeWidth={1}
-          className="mb-6 text-brand-burgundy"
-        />
+                <ShoppingBag
+                    size={60}
+                    strokeWidth={1}
+                    className="mb-6 text-brand-burgundy"
+                />
 
-        <h1 className="font-display text-4xl
+                <h1 className="font-display text-4xl
           text-brand-burgundy">
-          Your Cart
-        </h1>
+                    Your Cart
+                </h1>
 
-        <p className="mt-4 text-brand-muted">
-          Your cart is currently empty.
-        </p>
+                <p className="mt-4 text-brand-muted">
+                    Your cart is currently empty.
+                </p>
 
-        <Link
-          to="/shop"
-          className="mt-8 rounded-button
+                <Link
+                    to="/shop"
+                    className="mt-8 rounded-button
             bg-brand-burgundy px-8 py-3 text-white"
-        >
-          Continue Shopping
-        </Link>
+                >
+                    Continue Shopping
+                </Link>
 
-      </main>
-    )
-  }
+            </main>
+        )
+    }
 
-  return (
-    <main className="mx-auto max-w-7xl px-6 py-16">
+    return (
+        <main className="mx-auto max-w-7xl px-6 py-16">
 
-      <h1 className="font-display text-5xl
+            <h1 className="font-display text-5xl
         text-brand-burgundy">
-        Your Cart
-      </h1>
+                Your Cart
+            </h1>
 
-      <p className="mt-3 text-brand-muted">
-        {cartCount} item(s)
-      </p>
+            <p className="mt-3 text-brand-muted">
+                {cartCount} item(s)
+            </p>
 
-      <div className="mt-10 grid gap-8
+            <div className="mt-10 grid gap-8
         lg:grid-cols-[2fr_1fr]">
 
-        {/* Cart Products */}
-        <div className="space-y-4">
+                {/* Cart Products */}
+                <div className="space-y-4">
 
-          {cartItems.map(({ product, quantity }) => (
-            <article
-              key={product.id}
-              className="flex flex-wrap items-center
+                    {cartItems.map(({
+                        lineId,
+                        product,
+                        quantity,
+                        personalization,
+                        maxQuantity,
+                    }) => (
+                        <article
+                            key={product.id}
+                            className="flex flex-wrap items-center
                 gap-4 rounded-card bg-white p-4 shadow-soft"
-            >
+                        >
 
-              <div className="flex h-24 w-24 shrink-0
+                            <div className="flex h-24 w-24 shrink-0
                 items-center justify-center overflow-hidden
                 rounded-lg bg-brand-blush/40">
 
-                {product.image ? (
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="h-full w-full object-contain"
-                  />
-                ) : (
-                  <ShoppingBag
-                    className="text-brand-burgundy"
-                  />
-                )}
+                                {product.image ? (
+                                    <img
+                                        src={product.image}
+                                        alt={product.name}
+                                        className="h-full w-full object-contain"
+                                    />
+                                ) : (
+                                    <ShoppingBag
+                                        className="text-brand-burgundy"
+                                    />
+                                )}
 
-              </div>
+                            </div>
 
-              <div className="min-w-36 flex-1">
+                            <div className="min-w-36 flex-1">
 
-                <Link to={`/products/${product.slug}`}>
-                  <h2 className="font-display text-xl
+                                <Link to={`/products/${product.slug}`}>
+                                    <h2 className="font-display text-xl
                     text-brand-burgundy">
-                    {product.name}
-                  </h2>
-                </Link>
+                                        {product.name}
+                                    </h2>
+                                </Link>
 
-                <p className="mt-1 text-sm text-brand-muted">
-                  {formatPrice(product.price)}
-                </p>
+                                <p className="mt-1 text-sm text-brand-muted">
+                                    {formatPrice(product.price)}
+                                </p>
 
-                {/* Quantity Controls */}
-                <div className="mt-4 inline-flex
+                                <div className="mt-3 space-y-1 text-xs text-brand-muted">
+
+    {personalization.flowerColor && (
+        <p>
+            Flower Color: {personalization.flowerColor}
+        </p>
+    )}
+
+    {personalization.ribbonColor && (
+        <p>
+            Ribbon: {personalization.ribbonColor}
+        </p>
+    )}
+
+    {personalization.giftMessage && (
+        <p className="break-words">
+            Gift Message: {personalization.giftMessage}
+        </p>
+    )}
+
+</div>
+
+                                {/* Quantity Controls */}
+                                <div className="mt-4 inline-flex
                   items-center gap-4 rounded-full
                   border border-brand-blush px-3 py-2">
 
-                  <button
-                    type="button"
-                    aria-label={`Decrease ${product.name} quantity`}
-                    disabled={quantity <= 1}
-                    onClick={() =>
-                      updateQuantity(product.id, quantity - 1)
-                    }
-                    className="disabled:opacity-30"
-                  >
-                    <Minus size={16} />
-                  </button>
+                                    <button
+                                        type="button"
+                                        aria-label={`Decrease ${product.name} quantity`}
+                                        disabled={quantity <= 1}
+                                        onClick={() =>
+                                            updateQuantity(product.id, quantity - 1)
+                                        }
+                                        className="disabled:opacity-30"
+                                    >
+                                        <Minus size={16} />
+                                    </button>
 
-                  <span>{quantity}</span>
+                                    <span>{quantity}</span>
 
-                  <button
-                    type="button"
-                    aria-label={`Increase ${product.name} quantity`}
-                    disabled={quantity >= product.stock}
-                    onClick={() =>
-                      updateQuantity(product.id, quantity + 1)
-                    }
-                    className="disabled:opacity-30"
-                  >
-                    <Plus size={16} />
-                  </button>
+                                    <button
+                                        type="button"
+                                        aria-label={`Increase ${product.name} quantity`}
+                                        disabled={quantity >= product.stock}
+                                        onClick={() =>
+                                            updateQuantity(product.id, quantity + 1)
+                                        }
+                                        className="disabled:opacity-30"
+                                    >
+                                        <Plus size={16} />
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div className="ml-auto text-right">
+
+                                <p className="font-medium text-brand-ink">
+                                    {formatPrice(product.price * quantity)}
+                                </p>
+
+                                <button
+                                    type="button"
+                                    aria-label={`Remove ${product.name}`}
+                                    onClick={() => removeFromCart(product.id)}
+                                    className="mt-4 text-brand-burgundy"
+                                >
+                                    <Trash2 size={18} />
+                                </button>
+
+                            </div>
+
+                        </article>
+                    ))}
 
                 </div>
 
-              </div>
-
-              <div className="ml-auto text-right">
-
-                <p className="font-medium text-brand-ink">
-                  {formatPrice(product.price * quantity)}
-                </p>
-
-                <button
-                  type="button"
-                  aria-label={`Remove ${product.name}`}
-                  onClick={() => removeFromCart(product.id)}
-                  className="mt-4 text-brand-burgundy"
-                >
-                  <Trash2 size={18} />
-                </button>
-
-              </div>
-
-            </article>
-          ))}
-
-        </div>
-
-        {/* Order Summary */}
-        <aside className="h-fit rounded-card
+                {/* Order Summary */}
+                <aside className="h-fit rounded-card
           bg-white p-6 shadow-soft">
 
-          <h2 className="font-display text-2xl
+                    <h2 className="font-display text-2xl
             text-brand-burgundy">
-            Order Summary
-          </h2>
+                        Order Summary
+                    </h2>
 
-          <div className="mt-6 flex justify-between">
-            <span>Subtotal</span>
-            <span>{formatPrice(subtotal)}</span>
-          </div>
+                    <div className="mt-6 flex justify-between">
+                        <span>Subtotal</span>
+                        <span>{formatPrice(subtotal)}</span>
+                    </div>
 
-          <div className="mt-6 flex justify-between
+                    <div className="mt-6 flex justify-between
             border-t border-brand-blush pt-5 font-semibold">
-            <span>Cart Total</span>
-            <span>{formatPrice(subtotal)}</span>
-          </div>
+                        <span>Cart Total</span>
+                        <span>{formatPrice(subtotal)}</span>
+                    </div>
 
-          <p className="mt-4 text-sm text-brand-muted">
-            Delivery charges will be calculated at checkout.
-          </p>
+                    <p className="mt-4 text-sm text-brand-muted">
+                        Delivery charges will be calculated at checkout.
+                    </p>
 
-          <Link
-            to="/shop"
-            className="mt-6 block text-center
+                    <Link
+                        to="/shop"
+                        className="mt-6 block text-center
               text-brand-burgundy underline"
-          >
-            Continue Shopping
-          </Link>
+                    >
+                        Continue Shopping
+                    </Link>
 
-        </aside>
+                </aside>
 
-      </div>
+            </div>
 
-    </main>
-  )
+        </main>
+    )
 }
 
 export default Cart

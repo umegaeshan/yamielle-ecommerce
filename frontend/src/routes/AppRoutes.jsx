@@ -5,6 +5,10 @@ import MainLayout from '../layouts/MainLayout'
 import Home from '../pages/Home'
 import Shop from '../pages/Shop'
 import Wishlist from '../pages/Wishlist'
+import About from '../pages/About'
+import Contact from '../pages/Contact'
+import FAQ from '../pages/FAQ'
+import PolicyPage from '../pages/PolicyPage'
 
 function AppRoutes() {
     return (
@@ -23,6 +27,17 @@ function AppRoutes() {
                 <Route path="cart" element={<Cart />} />
 
                 <Route path="wishlist" element={<Wishlist />} />
+
+                <Route path="about" element={<About />} />
+
+                <Route path="contact" element={<Contact />} />
+
+                <Route path="faq" element={<FAQ />} />
+
+                <Route
+                    path="policies/:policySlug"
+                    element={<PolicyPage />}
+                />
 
 
             </Route>
