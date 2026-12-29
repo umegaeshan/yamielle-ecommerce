@@ -32,6 +32,8 @@ import AccountOrders from '../pages/account/AccountOrders'
 
 import OrderDetails from '../pages/account/OrderDetails'
 
+import BouquetBuilder from '../pages/BouquetBuilder'
+
 
 function AppRoutes() {
     return (
@@ -70,6 +72,11 @@ function AppRoutes() {
                 <Route
                     path="policies/:policySlug"
                     element={<PolicyPage />}
+                />
+
+                <Route
+                    path="bouquet-builder"
+                    element={<BouquetBuilder />}
                 />
 
                 {/* Customer Account Preview */}
@@ -116,7 +123,7 @@ function AppRoutes() {
                     />
 
                 </Route>
-             </Route>
+            </Route>
 
         </Routes>
     )

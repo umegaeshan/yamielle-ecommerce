@@ -24,6 +24,10 @@ import logo from '../../assets/images/yamielle-logo.png'
 const navigation = [
     { name: 'Home', path: '/' },
     { name: 'Shop', path: '/shop' },
+    {
+        name: 'Build a Bouquet',
+        path: '/bouquet-builder',
+    },
     { name: 'About', path: '/about' },
     { name: 'Contact', path: '/contact' },
 ]
@@ -141,10 +145,9 @@ function Header() {
                             to={item.path}
                             end={item.path === '/'}
                             className={({ isActive }) =>
-                                `text-sm transition-colors ${
-                                    isActive
-                                        ? 'font-semibold text-brand-burgundy'
-                                        : 'text-brand-muted hover:text-brand-burgundy'
+                                `text-sm transition-colors ${isActive
+                                    ? 'font-semibold text-brand-burgundy'
+                                    : 'text-brand-muted hover:text-brand-burgundy'
                                 }`
                             }
                         >
@@ -291,10 +294,9 @@ function Header() {
                                 end={item.path === '/'}
                                 onClick={closeMenu}
                                 className={({ isActive }) =>
-                                    `rounded-lg px-4 py-4 ${
-                                        isActive
-                                            ? 'bg-brand-blush text-brand-burgundy'
-                                            : 'text-brand-muted hover:bg-brand-ivory'
+                                    `rounded-lg px-4 py-4 ${isActive
+                                        ? 'bg-brand-blush text-brand-burgundy'
+                                        : 'text-brand-muted hover:bg-brand-ivory'
                                     }`
                                 }
                             >
