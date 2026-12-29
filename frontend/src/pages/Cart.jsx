@@ -1,5 +1,11 @@
 import { Link } from 'react-router'
-import { ShoppingBag, Minus, Plus, Trash2 } from 'lucide-react'
+
+import {
+    ShoppingBag,
+    Minus,
+    Plus,
+    Trash2,
+} from 'lucide-react'
 
 import { useCart } from '../features/cart/context/CartContext'
 import { formatPrice } from '../utils/formatPrice'
@@ -13,19 +19,23 @@ function Cart() {
         updateQuantity,
     } = useCart()
 
+    // Empty Cart
     if (cartItems.length === 0) {
         return (
-            <main className="flex min-h-[70vh] flex-col
-        items-center justify-center px-6 text-center">
-
+            <main
+                className="flex min-h-[70vh] flex-col
+                    items-center justify-center px-6 text-center"
+            >
                 <ShoppingBag
                     size={60}
                     strokeWidth={1}
                     className="mb-6 text-brand-burgundy"
                 />
 
-                <h1 className="font-display text-4xl
-          text-brand-burgundy">
+                <h1
+                    className="font-display text-4xl
+                        text-brand-burgundy"
+                >
                     Your Cart
                 </h1>
 
@@ -36,7 +46,8 @@ function Cart() {
                 <Link
                     to="/shop"
                     className="mt-8 rounded-button
-            bg-brand-burgundy px-8 py-3 text-white"
+                        bg-brand-burgundy px-8 py-3 text-white
+                        transition-colors hover:bg-brand-burgundy-dark"
                 >
                     Continue Shopping
                 </Link>
@@ -48,8 +59,11 @@ function Cart() {
     return (
         <main className="mx-auto max-w-7xl px-6 py-16">
 
-            <h1 className="font-display text-5xl
-        text-brand-burgundy">
+            {/* Page Heading */}
+            <h1
+                className="font-display text-4xl
+                    text-brand-burgundy sm:text-5xl"
+            >
                 Your Cart
             </h1>
 
@@ -57,8 +71,10 @@ function Cart() {
                 {cartCount} item(s)
             </p>
 
-            <div className="mt-10 grid gap-8
-        lg:grid-cols-[2fr_1fr]">
+            <div
+                className="mt-10 grid gap-8
+                    lg:grid-cols-[2fr_1fr]"
+            >
 
                 {/* Cart Products */}
                 <div className="space-y-4">
@@ -71,77 +87,105 @@ function Cart() {
                         maxQuantity,
                     }) => (
                         <article
-                            key={product.id}
+                            key={lineId}
                             className="flex flex-wrap items-center
-                gap-4 rounded-card bg-white p-4 shadow-soft"
+                                gap-4 rounded-card bg-white
+                                p-4 shadow-soft"
                         >
 
-                            <div className="flex h-24 w-24 shrink-0
-                items-center justify-center overflow-hidden
-                rounded-lg bg-brand-blush/40">
-
+                            {/* Product Image */}
+                            <div
+                                className="flex h-24 w-24 shrink-0
+                                    items-center justify-center
+                                    overflow-hidden rounded-lg
+                                    bg-brand-blush/40"
+                            >
                                 {product.image ? (
                                     <img
                                         src={product.image}
                                         alt={product.name}
-                                        className="h-full w-full object-contain"
+                                        className="h-full w-full
+                                            object-contain"
                                     />
                                 ) : (
                                     <ShoppingBag
                                         className="text-brand-burgundy"
                                     />
                                 )}
-
                             </div>
 
+                            {/* Product Information */}
                             <div className="min-w-36 flex-1">
 
                                 <Link to={`/products/${product.slug}`}>
-                                    <h2 className="font-display text-xl
-                    text-brand-burgundy">
+                                    <h2
+                                        className="font-display text-xl
+                                            text-brand-burgundy"
+                                    >
                                         {product.name}
                                     </h2>
                                 </Link>
 
-                                <p className="mt-1 text-sm text-brand-muted">
+                                <p
+                                    className="mt-1 text-sm
+                                        text-brand-muted"
+                                >
                                     {formatPrice(product.price)}
                                 </p>
 
-                                <div className="mt-3 space-y-1 text-xs text-brand-muted">
+                                {/* Personalization Details */}
+                                <div
+                                    className="mt-3 space-y-1
+                                        text-xs text-brand-muted"
+                                >
 
-    {personalization.flowerColor && (
-        <p>
-            Flower Color: {personalization.flowerColor}
-        </p>
-    )}
+                                    {personalization?.flowerColor && (
+                                        <p>
+                                            Flower Color: {
+                                                personalization.flowerColor
+                                            }
+                                        </p>
+                                    )}
 
-    {personalization.ribbonColor && (
-        <p>
-            Ribbon: {personalization.ribbonColor}
-        </p>
-    )}
+                                    {personalization?.ribbonColor && (
+                                        <p>
+                                            Ribbon: {
+                                                personalization.ribbonColor
+                                            }
+                                        </p>
+                                    )}
 
-    {personalization.giftMessage && (
-        <p className="break-words">
-            Gift Message: {personalization.giftMessage}
-        </p>
-    )}
+                                    {personalization?.giftMessage && (
+                                        <p className="break-words">
+                                            Gift Message: {
+                                                personalization.giftMessage
+                                            }
+                                        </p>
+                                    )}
 
-</div>
+                                </div>
 
                                 {/* Quantity Controls */}
-                                <div className="mt-4 inline-flex
-                  items-center gap-4 rounded-full
-                  border border-brand-blush px-3 py-2">
+                                <div
+                                    className="mt-4 inline-flex
+                                        items-center gap-4 rounded-full
+                                        border border-brand-blush
+                                        px-3 py-2"
+                                >
 
                                     <button
                                         type="button"
                                         aria-label={`Decrease ${product.name} quantity`}
                                         disabled={quantity <= 1}
                                         onClick={() =>
-                                            updateQuantity(product.id, quantity - 1)
+                                            updateQuantity(
+                                                lineId,
+                                                quantity - 1
+                                            )
                                         }
-                                        className="disabled:opacity-30"
+                                        className="cursor-pointer
+                                            disabled:cursor-not-allowed
+                                            disabled:opacity-30"
                                     >
                                         <Minus size={16} />
                                     </button>
@@ -151,30 +195,52 @@ function Cart() {
                                     <button
                                         type="button"
                                         aria-label={`Increase ${product.name} quantity`}
-                                        disabled={quantity >= product.stock}
+                                        disabled={quantity >= maxQuantity}
                                         onClick={() =>
-                                            updateQuantity(product.id, quantity + 1)
+                                            updateQuantity(
+                                                lineId,
+                                                quantity + 1
+                                            )
                                         }
-                                        className="disabled:opacity-30"
+                                        className="cursor-pointer
+                                            disabled:cursor-not-allowed
+                                            disabled:opacity-30"
                                     >
                                         <Plus size={16} />
                                     </button>
 
                                 </div>
 
+                                {quantity >= maxQuantity && (
+                                    <p
+                                        className="mt-2 text-xs
+                                            text-brand-muted"
+                                    >
+                                        Stock limit reached
+                                    </p>
+                                )}
+
                             </div>
 
+                            {/* Product Total & Remove */}
                             <div className="ml-auto text-right">
 
                                 <p className="font-medium text-brand-ink">
-                                    {formatPrice(product.price * quantity)}
+                                    {formatPrice(
+                                        product.price * quantity
+                                    )}
                                 </p>
 
                                 <button
                                     type="button"
                                     aria-label={`Remove ${product.name}`}
-                                    onClick={() => removeFromCart(product.id)}
-                                    className="mt-4 text-brand-burgundy"
+                                    onClick={() =>
+                                        removeFromCart(lineId)
+                                    }
+                                    className="mt-4 cursor-pointer
+                                        text-brand-burgundy
+                                        transition-colors
+                                        hover:text-brand-burgundy-dark"
                                 >
                                     <Trash2 size={18} />
                                 </button>
@@ -187,23 +253,36 @@ function Cart() {
                 </div>
 
                 {/* Order Summary */}
-                <aside className="h-fit rounded-card
-          bg-white p-6 shadow-soft">
+                <aside
+                    className="h-fit rounded-card
+                        bg-white p-6 shadow-soft"
+                >
 
-                    <h2 className="font-display text-2xl
-            text-brand-burgundy">
+                    <h2
+                        className="font-display text-2xl
+                            text-brand-burgundy"
+                    >
                         Order Summary
                     </h2>
 
                     <div className="mt-6 flex justify-between">
                         <span>Subtotal</span>
-                        <span>{formatPrice(subtotal)}</span>
+
+                        <span>
+                            {formatPrice(subtotal)}
+                        </span>
                     </div>
 
-                    <div className="mt-6 flex justify-between
-            border-t border-brand-blush pt-5 font-semibold">
+                    <div
+                        className="mt-6 flex justify-between
+                            border-t border-brand-blush
+                            pt-5 font-semibold"
+                    >
                         <span>Cart Total</span>
-                        <span>{formatPrice(subtotal)}</span>
+
+                        <span>
+                            {formatPrice(subtotal)}
+                        </span>
                     </div>
 
                     <p className="mt-4 text-sm text-brand-muted">
@@ -213,7 +292,7 @@ function Cart() {
                     <Link
                         to="/shop"
                         className="mt-6 block text-center
-              text-brand-burgundy underline"
+                            text-brand-burgundy underline"
                     >
                         Continue Shopping
                     </Link>
