@@ -11,6 +11,11 @@ export const products = [
     featured: true,
     image: bouquet,
     description: 'A beautiful handcrafted floral bouquet.',
+    personalization: {
+    flowerColors: ['Pink', 'Lavender', 'Cream'],
+    ribbonColors: ['Burgundy', 'Gold', 'Ivory'],
+    giftMessage: true,
+},
   },
   {
     id: 2,
@@ -22,6 +27,10 @@ export const products = [
     featured: true,
     image: null,
     description: 'A thoughtfully prepared handmade gift.',
+    personalization: {
+    ribbonColors: ['Burgundy', 'Gold', 'Ivory'],
+    giftMessage: true,
+},
   },
   {
     id: 3,

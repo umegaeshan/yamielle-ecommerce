@@ -7,9 +7,12 @@ import { useCart } from '../../features/cart/context/CartContext'
 import { Menu, X, ShoppingBag, Heart } from 'lucide-react'
 import { useWishlist } from '../../features/wishlist/context/WishlistContext'
 
+
 const navigation = [
     { name: 'Home', path: '/' },
     { name: 'Shop', path: '/shop' },
+    { name: 'About', path: '/about' },
+    { name: 'Contact', path: '/contact' },
 ]
 
 function Header() {
