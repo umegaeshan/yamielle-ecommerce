@@ -9,6 +9,8 @@ import {
 
 import BouquetPreview from '../features/bouquet/components/BouquetPreview'
 
+import { Link } from 'react-router'
+
 import {
     flowerOptions,
     flowerColors,
@@ -58,10 +60,9 @@ function ColorPicker({
                             backgroundColor: option.hex,
                         }}
                         className={`h-10 w-10 cursor-pointer
-                            rounded-full border transition-all ${
-                                selected.hex === option.hex
-                                    ? 'scale-110 border-brand-burgundy ring-2 ring-brand-burgundy ring-offset-2'
-                                    : 'border-brand-blush hover:scale-110'
+                            rounded-full border transition-all ${selected.hex === option.hex
+                                ? 'scale-110 border-brand-burgundy ring-2 ring-brand-burgundy ring-offset-2'
+                                : 'border-brand-blush hover:scale-110'
                             }`}
                     />
                 ))}
@@ -527,6 +528,25 @@ function BouquetBuilder() {
                                 <p className="mt-3">
                                     No order has been placed.
                                 </p>
+
+                                <Link
+                                    to="/custom-order"
+                                    state={{
+                                        bouquet: {
+                                            quantities,
+                                            flowerColor,
+                                            wrapping,
+                                            ribbon,
+                                            giftMessage,
+                                        },
+                                    }}
+                                    className="mt-5 block rounded-button
+                                    bg-brand-burgundy px-6 py-3
+                                    text-center font-medium text-white
+                                    hover:bg-brand-burgundy-dark"
+                                >
+                                    Continue to Quotation
+                                </Link>
 
                             </div>
                         )}
