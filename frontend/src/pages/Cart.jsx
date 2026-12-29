@@ -290,6 +290,17 @@ function Cart() {
                     </p>
 
                     <Link
+                        to="/checkout"
+                        className="mt-6 block w-full
+        rounded-button bg-brand-burgundy
+        px-6 py-4 text-center font-medium
+        text-white transition-colors
+        hover:bg-brand-burgundy-dark"
+                    >
+                        Proceed to Checkout
+                    </Link>
+
+                    <Link
                         to="/shop"
                         className="mt-6 block text-center
                             text-brand-burgundy underline"
