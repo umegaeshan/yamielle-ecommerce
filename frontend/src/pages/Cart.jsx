@@ -10,6 +10,8 @@ import {
 import { useCart } from '../features/cart/context/CartContext'
 import { formatPrice } from '../utils/formatPrice'
 
+import { useToast } from '../context/toast/ToastContext'
+
 function Cart() {
     const {
         cartItems,
@@ -18,6 +20,8 @@ function Cart() {
         removeFromCart,
         updateQuantity,
     } = useCart()
+
+    const { notify } = useToast()
 
     // Empty Cart
     if (cartItems.length === 0) {
@@ -234,9 +238,10 @@ function Cart() {
                                 <button
                                     type="button"
                                     aria-label={`Remove ${product.name}`}
-                                    onClick={() =>
+                                    onClick={() => {
                                         removeFromCart(lineId)
-                                    }
+                                        notify('Item removed from your cart.', 'info')
+                                    }}
                                     className="mt-4 cursor-pointer
                                         text-brand-burgundy
                                         transition-colors

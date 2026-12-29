@@ -68,13 +68,15 @@ function CustomOrder() {
         ? calculateAdvance(bouquet.estimatedPrice)
         : null
 
-    const today = new Date()
+    const [minDate] = useState(() => {
+        const today = new Date()
 
-    const minDate = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, '0'),
-        String(today.getDate()).padStart(2, '0'),
-    ].join('-')
+        return [
+            today.getFullYear(),
+            String(today.getMonth() + 1).padStart(2, '0'),
+            String(today.getDate()).padStart(2, '0'),
+        ].join('-')
+    })
 
     function handleSubmit(event) {
         event.preventDefault()

@@ -26,11 +26,15 @@ import {
 
 import { formatPrice } from '../utils/formatPrice'
 
+import { useToast } from '../context/toast/ToastContext'
+
 const initialQuantities = {
     rose: 3,
     tulip: 2,
     daisy: 1,
 }
+
+const { notify } = useToast()
 
 // Reusable Color Picker
 function ColorPicker({
@@ -482,7 +486,14 @@ function BouquetBuilder() {
                         <button
                             type="button"
                             disabled={!validDesign}
-                            onClick={() => setReviewed(true)}
+                            onClick={() => {
+                                setReviewed(true)
+
+                                notify(
+                                    'Your bouquet design is ready to review!',
+                                    'success'
+                                )
+                            }}
                             className="mt-6 w-full cursor-pointer
                                 rounded-button bg-brand-burgundy
                                 px-6 py-4 font-medium text-white

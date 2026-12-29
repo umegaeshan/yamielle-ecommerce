@@ -3,6 +3,8 @@ import { Link } from 'react-router'
 import { productCategories } from '../../constants/productCategories'
 import { policyLinks } from '../../constants/storePolicies'
 
+const currentYear = new Date().getFullYear()
+
 const quickLinks = [
     { name: 'Home', path: '/' },
     { name: 'Shop', path: '/shop' },
@@ -159,7 +161,7 @@ function Footer() {
 
                     <p className="text-xs text-brand-ivory/60">
 
-                        © {new Date().getFullYear()} YAMIELLE.
+                       © {currentYear} YAMIELLE.
                         All rights reserved.
 
                     </p>
