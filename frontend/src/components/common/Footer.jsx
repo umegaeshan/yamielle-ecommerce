@@ -10,6 +10,8 @@ const quickLinks = [
     { name: 'Contact Us', path: '/contact' },
     { name: 'Wishlist', path: '/wishlist' },
     { name: 'Shopping Cart', path: '/cart' },
+    { name: 'Build a Bouquet', path: '/bouquet-builder' },
+    { name: 'Custom Orders', path: '/custom-order' },
 ]
 
 function Footer() {
