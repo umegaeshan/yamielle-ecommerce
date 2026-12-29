@@ -22,6 +22,8 @@ import Login from '../pages/Login'
 import Register from '../pages/Register'
 import ForgotPassword from '../pages/ForgotPassword'
 
+import Checkout from '../pages/Checkout'
+
 function AppRoutes() {
     return (
         <Routes>
@@ -48,6 +50,8 @@ function AppRoutes() {
                     path="cart"
                     element={<Cart />}
                 />
+
+                <Route path="checkout" element={<Checkout />} />
 
                 <Route
                     path="wishlist"
